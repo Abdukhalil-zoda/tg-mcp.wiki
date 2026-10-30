@@ -1,0 +1,58 @@
+# Sending and Drafts
+
+`send_message` sends plain text **as you**: recipients can't tell that an assistant wrote it. TgMcp therefore puts two gates in front of it: the global `features.send` switch and a per-chat `write` mode.
+
+## Write modes
+
+| `write` | What `send_message` does |
+|---|---|
+| `"off"` (default) | Refuses. The error shows how to change the rule, e.g. `set "write": "draft" … or "write": "on" in that rule`. |
+| `"draft"` | Sends **nothing**. Saves a draft and returns its id: `draft 1a2b3c4d saved; the owner sends it with tgmcp approve 1a2b3c4d`. |
+| `"on"` | Sends immediately through TDLib and waits up to 60 s for Telegram's confirmation. Returns the final `message_id`. |
+
+These apply too:
+
+- Deny rules always win, with only `denied by policy`.
+- `topics` restrict where messages may go: `topic_id` is required and must be listed, and a reply target must be in an allowed topic.
+- `limits.sendsPerMinute` (default 10) applies per chat, sent or drafted, in addition to `limits.ratePerMinute`.
+- Text is 1–4096 characters of plain text. No formatting is parsed and link previews are disabled.
+- The audit log records `sent, length N` or `draft <id> saved, length N`, never the text.
+
+If a send times out, the result says the message was queued but not confirmed. **Check the chat before retrying**, or you may send a duplicate.
+
+## Drafts on disk
+
+Drafts are stored as `/data/drafts/<id>.json`. The directory is 0700 and each file is 0600, so only the container user can read them. A draft contains the chat id and title, the text, the reply/topic ids, the silent flag and the creation time. The id is 8 hex characters.
+
+## Owner commands
+
+Run these with the same env file and volumes as the server:
+
+```sh
+DRUN="docker run --rm --env-file /etc/tgmcp/tgmcp.env -v /etc/tgmcp/tgmcp.json:/config/tgmcp.json:ro -v tgmcp-data:/data tgmcp:<tag>"
+
+$DRUN drafts             # id, created (UTC), chat id and title, first 80 characters
+$DRUN approve 1a2b3c4d   # sends it as you, then deletes the draft
+$DRUN reject 1a2b3c4d    # deletes it without sending
+```
+
+- **`approve`** checks the policy **again**. If the chat is now denied, has `write: "off"`, or `features.send` is off, nothing is sent and the draft is kept. Approval goes through the normal pipeline: the audit record has the tool name `approve`, and the rate limit applies.
+- **`reject`** deletes the draft and writes an audit record (`reject`).
+- **`drafts`** and **`reject`** don't need Telegram and work at any time.
+
+## The database lock (one process per data directory)
+
+TDLib allows only one process to open a database. `approve` and `login` start TDLib, so they need the database to be free:
+
+- Once the MCP server has made a Telegram call (or at startup, with [inbound events](Inbound-Events) enabled), it holds the lock until it exits.
+- Stop it first: disconnect it in Claude Code (`/mcp`), or close the session that started it.
+- If the lock is held, the command fails right away with:
+  `Telegram unavailable: the TDLib database is in use by another tgmcp process for this data directory (only one may run at a time: stop or disconnect the MCP server before tgmcp login / tgmcp approve, or the other way round)`
+- The same message appears in tool results if the server starts while `login` or `approve` holds the lock.
+
+## Recommended setup
+
+- Use `"draft"` for anything where a mistaken message would hurt: work chats, groups, other people.
+- Use `"on"` only for low-risk targets, e.g. Saved Messages, or a chat with yourself for reminders.
+- Combine with `topics` in forums and keep `limits.sendsPerMinute` low.
+- When [inbound events](Inbound-Events) are on, every event carries `write_mode`, so the assistant knows whether a reply would be sent, drafted, or refused.

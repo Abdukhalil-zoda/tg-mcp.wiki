@@ -1,0 +1,1 @@
+TgMcp is MIT-licensed and not affiliated with Telegram. · [Repository](https://github.com/Abdukhalil-zoda/tg-mcp) · [Report a vulnerability](https://github.com/Abdukhalil-zoda/tg-mcp/security/policy) · Never post api_id/api_hash, session files or real chat ids in issues.
