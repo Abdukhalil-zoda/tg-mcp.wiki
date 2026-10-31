@@ -87,6 +87,25 @@ Then `tgmcp drafts`, `tgmcp approve <id>` and `tgmcp reject <id>`. See [Sending 
 
 `notify` requires `read`. Combine it with `"write": "draft"` so replies are only proposals. See [Inbound Events](Inbound-Events).
 
+## Let the assistant propose joins (recommended)
+
+```jsonc
+"features": { "read": true, "join": true },
+"join": { "mode": "draft" }
+```
+
+`join_chat` only saves a join draft. Check it with `tgmcp drafts`, then `tgmcp approve <id>` or `tgmcp reject <id>`. A joined chat stays closed until you add the rule that `join_chat` returns.
+
+## Join only specific chats automatically
+
+```jsonc
+"features": { "join": true },
+"join": { "mode": "on", "allow": ["@example_channel", "+InviteHash"] },
+"limits": { "joinsPerHour": 2 }
+```
+
+Avoid `"allow": ["*"]`: any link in any message could then be joined.
+
 ## Deny bots and a whole folder
 
 ```jsonc

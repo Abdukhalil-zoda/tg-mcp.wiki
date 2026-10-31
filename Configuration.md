@@ -35,7 +35,7 @@ A feature works only if it is enabled in `features` **and** in the chat's rule (
 `bool`, default `false`. When false, every call is denied.
 
 ### `features` (global switches)
-All `bool`, default `false`: `read`, `search`, `mediaDownload`, `send`, plus the reserved `summarize`, `translate`, `react`, `markRead`, `editOwn`, `deleteOwn`, `forward`, `pin`. Reserved switches are validated but don't do anything yet.
+All `bool`, default `false`: `read`, `search`, `mediaDownload`, `send`, `join`, plus the reserved `summarize`, `translate`, `react`, `markRead`, `editOwn`, `deleteOwn`, `forward`, `pin`. Reserved switches are validated but don't do anything yet.
 
 ### `defaults`
 | Key | Values | Default |
@@ -78,6 +78,15 @@ Exactly one of `id`, `username`, `type` (`private` | `group` | `channel` | `bot`
 | `maxMediaMb` | integer ≥ 1. Files of unknown size are refused. | `50` |
 | `mediaRetentionDays` | integer ≥ 0. Downloaded media older than this is deleted at start and before each download. `0` keeps files forever. | `7` |
 | `sendsPerMinute` | integer ≥ 1, per chat (sent or drafted) | `10` |
+| `joinsPerHour` | integer ≥ 1, `join_chat` calls per hour (joined or drafted) | `5` |
+
+### `join` (joining groups/channels)
+| Key | Values | Default |
+|---|---|---|
+| `mode` | `"off"` (denied) / `"draft"` (owner approves with `tgmcp approve`) / `"on"` (only targets in `allow`) | `"off"` |
+| `allow` | list for `"on"`: `"@example_channel"`, `"example_channel"`, `"t.me/example_channel"`, `"+InviteHash"`, or `"*"` (anything, dangerous). An empty list with `"on"` denies everything. Usernames are case-insensitive; invite hashes are exact. | `[]` |
+
+`join_chat` also needs `features.join`. Joining never grants read or write access.
 
 ### `events` (inbound messages, see [Inbound Events](Inbound-Events))
 | Key | Values | Default |
@@ -145,6 +154,7 @@ It exits with 0 if the config is valid and 1 if not. It never contacts Telegram.
 | `TGMCP_Deny__2__Type` | a key of rule N in `deny` |
 | `TGMCP_Limits__RatePerMinute` | any `limits.*` key |
 | `TGMCP_Events__Enabled` | any `events.*` key |
+| `TGMCP_Join__Mode`, `TGMCP_Join__Allow` | `join.*` (allow as a comma list) |
 | `TGMCP_Media__Dir`, `TGMCP_Media__HostDir` | `media.*` |
 
 ## Finding a chat id

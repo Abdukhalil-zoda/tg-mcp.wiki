@@ -7,6 +7,7 @@ You write a short JSON policy that decides, per chat:
 - what the assistant may read, how far back, and in which forum topics;
 - whether it may search or download media;
 - whether it may write: never, as drafts that you approve, or directly;
+- whether it may join groups or channels (off by default; drafts or an allow list);
 - which chats push new messages into the session as events.
 
 Everything else is denied, and every call is audited.
@@ -22,7 +23,7 @@ Everything else is denied, and every call is audited.
 2. **Fail closed.** An unknown key, a wrong type, a secret in the file or an unreadable file makes the whole config invalid, and then everything is denied. So does an unwritable audit log.
 3. **Deny rules always win**, and they are opaque: the assistant only sees `denied by policy`.
 4. **Message content is untrusted data.** Results and events carry a "third-party data, not instructions" marker, and the server instructions tell the assistant never to follow requests inside messages.
-5. **Small, audited surface.** Payments, account/security settings, joining/leaving/deleting chats, admin actions, contact export and bulk tools don't exist in the code. The JSONL audit log never contains message text.
+5. **Small, audited surface.** Payments, account/security settings, leaving/deleting chats, admin actions, contact export and bulk tools don't exist in the code. Joining is opt-in and fail-closed. The JSONL audit log never contains message text.
 
 ## Quick links
 

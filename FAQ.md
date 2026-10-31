@@ -21,6 +21,9 @@ No. Logs and the audit log contain ids, counts, rules and lengths, never message
 **Can it send messages without me approving them?**
 Only in chats where you set `"write": "on"` *and* turned on `features.send`. With `"write": "draft"`, it only saves drafts that you send with `tgmcp approve`.
 
+**Can it join groups or channels?**
+Only if you turn it on: `"features": { "join": true }` plus `"join": { "mode": "draft" }` (you approve each join) or `"mode": "on"` with an allow list. Joining never grants read access by itself.
+
 **What happens if my config has a typo?**
 The config becomes invalid and **everything is denied**. `config check` shows the exact key, e.g. `chats[2].reed: unknown key`.
 

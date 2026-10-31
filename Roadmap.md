@@ -11,6 +11,7 @@ Planned items are tracked as GitHub issues. Many are labeled `good first issue` 
 - Audit log without content, failing closed
 - `send_message` with `off` / `draft` / `on`, plus `drafts` / `approve` / `reject` and database-lock detection
 - Inbound events through Claude Code channels: notify rules, rate limit with summaries, catch-up, server instructions
+- `join_chat` / `preview_chat` with a fail-closed `join` policy (off / draft / allow-listed on) and `limits.joinsPerHour`
 - Hardened Docker image, CI with smoke tests, community files
 
 ## Planned
@@ -28,4 +29,4 @@ Planned items are tracked as GitHub issues. Many are labeled `good first issue` 
 | Prebuilt images | signed images on a registry, pinned by digest |
 | Outgoing-event temp id fix | with `events.includeOutgoing`, own messages can show up first with TDLib's temporary id; emit or track the final id after `updateMessageSendSucceeded` |
 
-Never planned (by design): payments/Stars/gifts, bot buttons and inline queries, account/privacy/2FA/session settings, joining/leaving/deleting chats, admin actions, Business settings, contact export, bulk operations. See [Security Model](Security-Model#what-is-never-implemented).
+Never planned (by design): payments/Stars/gifts, bot buttons and inline queries, account/privacy/2FA/session settings, leaving/deleting chats, admin actions, Business settings, contact export, bulk operations. See [Security Model](Security-Model#what-is-never-implemented).

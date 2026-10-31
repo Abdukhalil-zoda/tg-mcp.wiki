@@ -20,6 +20,10 @@ These apply too:
 
 If a send times out, the result says the message was queued but not confirmed. **Check the chat before retrying**, or you may send a duplicate.
 
+## Join drafts
+
+With `"join": { "mode": "draft" }`, `join_chat` saves a draft of kind `join` in the same store. `tgmcp drafts` lists it as `JOIN @name "Title" (channel, N members)`; invite links are shown only as a hash prefix. `approve` re-checks `features.join`, that `join.mode` isn't `off`, and deny rules on the resolved chat, then joins. `reject` deletes the draft.
+
 ## Drafts on disk
 
 Drafts are stored as `/data/drafts/<id>.json`. The directory is 0700 and each file is 0600, so only the container user can read them. A draft contains the chat id and title, the text, the reply/topic ids, the silent flag and the creation time. The id is 8 hex characters.
