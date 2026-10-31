@@ -96,7 +96,17 @@ Then `tgmcp drafts`, `tgmcp approve <id>` and `tgmcp reject <id>`. See [Sending 
 ]
 ```
 
-With `"write": "draft"`, reactions become drafts that you approve. `mark_read` acts immediately and clears your unread counters, so enable it only where that is fine.
+Reactions are drafts by default, even in chats with `"write": "on"`. The effective mode is the stricter of the chat's `write` and `react.mode` (default `"draft"`).
+
+Messages sent directly, reactions approved by you:
+
+```jsonc
+"features": { "read": true, "send": true, "react": true },
+"chats": [ { "id": 123456789, "name": "Saved Messages", "read": true, "write": "on", "features": ["react"] } ],
+"react": { "mode": "draft" }
+```
+
+To apply reactions immediately there too, set `"react": { "mode": "on" }`. `mark_read` acts immediately and clears your unread counters, so enable it only where that is fine.
 
 ## Forward from a work chat into Saved Messages
 

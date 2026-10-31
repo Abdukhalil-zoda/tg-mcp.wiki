@@ -183,6 +183,8 @@ Puts an emoji reaction on a message **as the owner**, or removes your reactions.
   - **`draft`:** saves a reaction draft for `tgmcp approve <id>`;
   - **`off`:** denied with a hint.
 
+  The mode used is the **stricter** of the chat's `write` and the top-level `react.mode` (default `"draft"`): off beats draft, draft beats on.
+
   `sinceDays`, `topics` and `limits.sendsPerMinute` apply.
 - **Validation:** the emoji must be offered by `getMessageAvailableReactions` and must not need Premium. Paid and custom-emoji reactions aren't supported.
 - **Output:** `{status: "added", emoji}`, `{status: "removed", removed: [...]}` or `{status: "draft", draft_id, ...}`.

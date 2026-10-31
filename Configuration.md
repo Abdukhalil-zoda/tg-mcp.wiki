@@ -87,6 +87,13 @@ Exactly one of `id`, `username`, `type` (`private` | `group` | `channel` | `bot`
 
 The allowed numbers live **only** in the environment: `TGMCP_ContactsAllow=+15551234567,+447700900123` (E.164, comma-separated). Invalid entries make the config invalid (`TGMCP_ContactsAllow: entry #2 is not an E.164 phone number … (value not shown)`). Listing them in the file is an error. `config check` shows them only as `+…67 (#hash)`. `limits.newChatsPerDay` (default 3) caps first messages.
 
+### `react` (reactions)
+| Key | Values | Default |
+|---|---|---|
+| `mode` | `"draft"` (every reaction waits for `tgmcp approve`) / `"on"` | `"draft"` |
+
+The effective mode for a chat is the **stricter** of its `write` mode and `react.mode`: off beats draft, draft beats on. Reactions can therefore stay drafts in chats where messages are sent directly (`"write": "on"`).
+
 ### `delete` (deleting own messages)
 | Key | Values | Default |
 |---|---|---|
@@ -169,6 +176,7 @@ It exits with 0 if the config is valid and 1 if not. It never contacts Telegram.
 | `TGMCP_Limits__RatePerMinute` | any `limits.*` key |
 | `TGMCP_Events__Enabled` | any `events.*` key |
 | `TGMCP_Join__Mode`, `TGMCP_Join__Allow` | `join.*` (allow as a comma list) |
+| `TGMCP_React__Mode` | `react.mode` |
 | `TGMCP_Media__Dir`, `TGMCP_Media__HostDir` | `media.*` |
 
 ## Finding a chat id
