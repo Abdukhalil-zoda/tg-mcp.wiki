@@ -14,15 +14,13 @@ Planned items are tracked as GitHub issues. Many are labeled `good first issue` 
 - `join_chat` / `preview_chat` with a fail-closed `join` policy (off / draft / allow-listed on) and `limits.joinsPerHour`
 - `mark_read` (#2), `react` with reaction drafts (#1), final message ids for outgoing events (#9)
 - `forward_message` (#4), `edit_message` / `delete_message` with a sent-log (#3), signed multi-arch GHCR images (#8)
+- `summarize_message` / `translate_message` (#5), test-DC integration tests (#7), messaging by phone with an env-only allow list (#6)
 - Hardened Docker image, CI with smoke tests, community files
 
 ## Planned
 
 | Item | Notes |
 |---|---|
-| Pin | `pin` feature (`pinChatMessage` / `unpinChatMessage`) |
-| Summarize / translate | reserved features; likely need Telegram Premium server-side APIs |
-| Contacts import by phone | carefully gated, single contact at a time (no bulk, no export) |
-| Integration tests | TDLib test DC or recorded fixtures, without real accounts |
+| Pin messages | `pin` feature (`pinChatMessage` / `unpinChatMessage`) |
 
 Never planned (by design): payments/Stars/gifts, bot buttons and inline queries, account/privacy/2FA/session settings, leaving/deleting chats, admin actions, Business settings, contact export, bulk operations. See [Security Model](Security-Model#what-is-never-implemented).

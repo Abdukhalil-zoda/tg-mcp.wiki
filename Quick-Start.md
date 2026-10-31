@@ -84,7 +84,7 @@ claude mcp add tg -- docker run -i --rm --read-only --cap-drop ALL \
 
 ## 7. Verify
 
-In Claude Code, run `/mcp` and check that `tg` is connected with 15 tools. Then ask, for example:
+In Claude Code, run `/mcp` and check that `tg` is connected with 17 tools. Then ask, for example:
 
 > List my Telegram chats you can see.
 

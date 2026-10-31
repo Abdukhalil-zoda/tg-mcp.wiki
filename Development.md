@@ -27,6 +27,7 @@ src/TgMcp.Server                  Generic Host, MCP stdio, CLI, JSON config load
 tests/TgMcp.Domain.Tests          policy semantics, validation, config report
 tests/TgMcp.Application.Tests     tool gating, send/drafts, events, retry, rate limit (fake Telegram client)
 tests/TgMcp.Infrastructure.Tests  JSON config loading, config check, audit sink, file stores, MCP SDK wire tests
+tests/TgMcp.IntegrationTests      opt-in real TDLib against Telegram's test DC
 ```
 
 ## Adding a tool, step by step
@@ -39,6 +40,25 @@ tests/TgMcp.Infrastructure.Tests  JSON config loading, config check, audit sink,
 6. **Tests:** cover the global switch off (no Telegram call), deny (exactly `denied by policy`), missing permission (the hint), the allowed path, limits, Telegram errors, and an audit without content.
 7. **MCP surface:** add a thin `[McpServerTool(Name = "xxx", ReadOnly = …)]` method in `TelegramTools` with an honest `[Description]`, and register the tool in `Composition.AddTelegramTools`.
 8. **Docs:** README tools table, `tgmcp.example.jsonc`, `CHANGELOG.md` (Unreleased), and this wiki.
+
+## Integration tests (Telegram test DC)
+
+`tests/TgMcp.IntegrationTests` runs the real TDLib adapter against Telegram's **test data centers**. It covers the login state machine, send confirmation with final ids, history and search, and the inbound update stream. Every test is **skipped** unless these are set:
+
+| Variable | Value |
+|---|---|
+| `TGMCP_IT_ApiId`, `TGMCP_IT_ApiHash` | your own credentials from my.telegram.org (they also work on the test DC) |
+| `TGMCP_IT_Phone` | a test number `99966XYYYY` (`X` = DC 1–3, `YYYY` = any digits), e.g. `9996621234` |
+| `TGMCP_IT_Code` | optional: the login code, by default `X` repeated five times (`22222` for DC 2) |
+
+**Getting a test-DC account.** Nothing to sign up for: test numbers `99966XYYYY` only exist on the test DC, and no SMS is sent. The first login registers the account automatically (name "TgMcp IT"). Test accounts are shared and disposable: others may use the same number, and Telegram can wipe test-DC data at any time. Never use a real phone number here; the fixture refuses anything that isn't `99966…`.
+
+```sh
+TGMCP_IT_ApiId=1234567 TGMCP_IT_ApiHash=your-api-hash TGMCP_IT_Phone=9996621234 \
+  dotnet test --project tests/TgMcp.IntegrationTests
+```
+
+In GitHub Actions, run the manual workflow **Integration tests (Telegram test DC)** after adding the repository secrets `TGMCP_IT_API_ID`, `TGMCP_IT_API_HASH` and `TGMCP_IT_PHONE`. To point the server itself at the test DC, set `TGMCP_UseTestDc=true` (environment only).
 
 ## Testing with the fake client
 

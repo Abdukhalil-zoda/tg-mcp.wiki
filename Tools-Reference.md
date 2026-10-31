@@ -1,6 +1,6 @@
 # Tools Reference
 
-TgMcp exposes 15 MCP tools. Every call goes through the same pipeline:
+TgMcp exposes 17 MCP tools. Every call goes through the same pipeline:
 
 1. audit availability check (fail closed);
 2. global rate limit;
@@ -123,6 +123,15 @@ Sends a plain-text message **as the owner's real account**, or saves a draft.
 {"status":"draft","draft_id":"1a2b3c4d","chat":-1001234567890,"message":"draft 1a2b3c4d saved; the owner sends it with `tgmcp approve 1a2b3c4d` (nothing was sent)"}
 ```
 
+### send_message by phone number
+Instead of `chat`, pass `phone` (E.164, e.g. `+15551234567`) and optionally `contact_name`.
+
+- **Needs:** `features.send`, `contacts.mode` (`"off"` by default), and the number listed in the environment variable `TGMCP_ContactsAllow`.
+- **`draft`:** stores the message without importing anything; `tgmcp approve` imports exactly one contact and sends.
+- **`on`:** imports and sends at once.
+- **Limits:** `limits.newChatsPerDay` (default 3). Deny rules and an explicit `"write": "off"` rule on the resolved chat still win.
+- **Output:** `{status: "sent", chat, message_id, contact_imported, rule_to_add}` or a draft. The number never appears in the audit log, only `phone #<hash>`.
+
 See [Sending and Drafts](Sending-and-Drafts).
 
 ## forward_message
@@ -148,6 +157,14 @@ Deletes messages **that TgMcp itself sent**.
 - **Input:** `chat`, `message_ids` (1–20), `for_everyone` (default false = only for you).
 - **Needs:** `features.deleteOwn` and `features.send`; in the chat rule, `"delete_own"` and a `write` mode.
 - **Always a draft** (`tgmcp approve <id>`), unless the chat has `"write": "on"` **and** the policy has `"delete": { "mode": "on" }`. Deleting for everyone requires `for_everyone: true` and Telegram's permission.
+
+## summarize_message / translate_message
+Telegram's own AI features for one message.
+
+- **Input:** `summarize_message(chat, message_id, translate_to?)` and `translate_message(chat, message_id, to_language)`. Language codes look like `en` or `pt-br`.
+- **Needs:** `features.summarize` / `features.translate`, plus `read` and `"summarize"` / `"translate"` in the chat rule. `sinceDays` and `topics` apply.
+- **Premium:** usually required. Telegram's error is returned unchanged (e.g. `telegram error 400: PREMIUM_ACCOUNT_REQUIRED`).
+- **Output:** `{note, chat, message_id, language, text}`. The text is third-party data, and only its length is audited.
 
 ## mark_read
 Marks a chat as read **as the owner**. Unread counters clear on all your devices, and senders see read receipts.

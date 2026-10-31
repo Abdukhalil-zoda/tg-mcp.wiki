@@ -26,6 +26,8 @@ TgMcp gives an AI assistant access to a Telegram **user** account, which can rea
 | Content leaking between chats (forward) | Source needs `read` + `forward` and every message must pass its `sinceDays`/`topics`; protected content refused; destination needs a `write` mode (`draft` = approval); deny rules on both sides; at most 20 per call |
 | Rewriting or deleting your history | Only messages TgMcp itself sent (sent-log); `edit_own` / `delete_own` features; deletions are drafts unless `"write": "on"` **and** `delete.mode` `"on"`; `for_everyone` is explicit |
 | Tampered images | Release images are signed with cosign (keyless, GitHub OIDC) and carry an SBOM and a provenance attestation; pin by digest and verify before use |
+| Messaging strangers by phone (spam bans, number exposure) | `contacts.mode` off by default; numbers only in the env-only `TGMCP_ContactsAllow` (validated, redacted); `draft` imports nothing before approval; one contact per call, never exported; `limits.newChatsPerDay`; numbers never audited |
+| Prompt injection via AI summaries/translations | Results come from Telegram but describe third-party content, so they are labeled as untrusted data like any message |
 | Unwanted messages sent as you | `write: "off"` default; `draft` mode with `tgmcp approve`; topics; per-chat `limits.sendsPerMinute`; `approve` re-checks the policy |
 | Misconfiguration silently widens access | Strict validation; `config check` shows every value's source and the effective rules; config sha256 audited at start |
 | Login codes and bank bots leak | Recommended deny rules `{ "type": "bot" }` and `{ "id": 777000 }` |

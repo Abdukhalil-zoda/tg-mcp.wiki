@@ -28,6 +28,10 @@ If a send times out, the result says the message was queued but not confirmed. *
 
 `approve` re-checks everything first: the policy, the sent-log for edits and deletes, message visibility, and Telegram's own permissions.
 
+## Phone-message drafts
+
+With `"contacts": { "mode": "draft" }`, `send_message` with `phone` saves a `phone_message` draft. `tgmcp drafts` shows it as `NEW CONTACT +15551234567 "Name" text…`; this is the owner's own terminal, so the number is shown. Nothing is imported until `approve`, which re-checks `contacts.mode` and `TGMCP_ContactsAllow`, imports exactly one contact, applies deny rules to the resulting chat, and sends.
+
 ## The sent-log
 
 Every message TgMcp sends is remembered in `/data/sent-log.json`: chat and message ids only, no text, owner-only, at most 10,000 entries. This covers `send_message` with `"write": "on"`, approved message drafts, and forwards. `edit_message` and `delete_message` only accept messages in this log. Messages you send from other apps are never touched.

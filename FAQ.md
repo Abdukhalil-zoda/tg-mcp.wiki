@@ -33,8 +33,11 @@ A deny rule matched. Deny rules are hard blocks, so TgMcp doesn't reveal anythin
 **Can I run several assistants at once?**
 Not on the same data directory. TDLib allows only one process per database. Each additional instance needs its own volume and its own login, and therefore its own session.
 
-**Does it support Telegram Premium features, or summaries and translations?**
-`summarize` and `translate` are reserved in the config for later versions. They will probably need Premium server-side features.
+**Does it support summaries and translations?**
+Yes: `summarize_message` and `translate_message` use Telegram's own AI features. They usually need Telegram Premium on the account; otherwise Telegram's error is returned.
+
+**Can it message someone who has no username?**
+Only by phone number, and only if you opt in: `"contacts": { "mode": "draft" }` plus the number in the environment variable `TGMCP_ContactsAllow`. You approve each first message. Messaging strangers risks spam limits on your account.
 
 **Which platforms are supported?**
 Linux x64 and arm64 (Docker), via `tdlib.native.linux-x64` and `tdlib.native.linux-arm64`.

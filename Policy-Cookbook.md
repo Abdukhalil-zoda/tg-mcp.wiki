@@ -121,6 +121,25 @@ The destination needs no read access. Use `"write": "draft"` there if you want t
 
 Only messages TgMcp itself sent can be touched. Deletions are always drafts, unless you set both `"write": "on"` for the chat and `"delete": { "mode": "on" }`.
 
+## Summaries and translations
+
+```jsonc
+"features": { "read": true, "summarize": true, "translate": true },
+"chats": [ { "id": -1001234567890, "name": "Work group", "read": true, "features": ["summarize", "translate"] } ]
+```
+
+These usually need Telegram Premium on the account.
+
+## Message one new person by phone (with approval)
+
+```jsonc
+"features": { "send": true },
+"contacts": { "mode": "draft" },
+"limits": { "newChatsPerDay": 1 }
+```
+
+In the env file add `TGMCP_ContactsAllow=+15551234567`. Each first message waits for `tgmcp approve <id>`. Messaging strangers can get the account limited for spam, so keep the list short.
+
 ## Let the assistant propose joins (recommended)
 
 ```jsonc

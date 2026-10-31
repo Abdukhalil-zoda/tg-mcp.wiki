@@ -35,14 +35,14 @@ A feature works only if it is enabled in `features` **and** in the chat's rule (
 `bool`, default `false`. When false, every call is denied.
 
 ### `features` (global switches)
-All `bool`, default `false`: `read`, `search`, `mediaDownload`, `send`, `join`, `markRead`, `react`, `forward`, `editOwn`, `deleteOwn`, plus the reserved `summarize`, `translate`, `pin`. Reserved switches are validated but don't do anything yet.
+All `bool`, default `false`: `read`, `search`, `mediaDownload`, `send`, `join`, `markRead`, `react`, `forward`, `editOwn`, `deleteOwn`, `summarize`, `translate`, plus the reserved `pin`. Reserved switches are validated but don't do anything yet.
 
 ### `defaults`
 | Key | Values | Default |
 |---|---|---|
 | `read` | bool | `false` |
 | `write` | `"off"` / `"draft"` / `"on"` | `"off"` |
-| `features` | list: `search`, `media_download`, `mark_read`, `react`, `forward`, `edit_own`, `delete_own` (+ reserved `summarize`, `translate`, `pin`) | `[]` |
+| `features` | list: `search`, `media_download`, `mark_read`, `react`, `forward`, `edit_own`, `delete_own`, `summarize`, `translate` (+ reserved `pin`) | `[]` |
 | `sinceDays` | integer ≥ 1 or `null` | `null` (no limit) |
 | `notify` | bool. Push new messages as events. Needs `read`. Never applies to bot/channel chats or bot senders. | `false` |
 
@@ -79,6 +79,13 @@ Exactly one of `id`, `username`, `type` (`private` | `group` | `channel` | `bot`
 | `mediaRetentionDays` | integer ≥ 0. Downloaded media older than this is deleted at start and before each download. `0` keeps files forever. | `7` |
 | `sendsPerMinute` | integer ≥ 1, per chat (sent or drafted) | `10` |
 | `joinsPerHour` | integer ≥ 1, `join_chat` calls per hour (joined or drafted) | `5` |
+
+### `contacts` (messaging people by phone)
+| Key | Values | Default |
+|---|---|---|
+| `mode` | `"off"` / `"draft"` (nothing imported or sent until `tgmcp approve`) / `"on"` (imports one contact and sends) | `"off"` |
+
+The allowed numbers live **only** in the environment: `TGMCP_ContactsAllow=+15551234567,+447700900123` (E.164, comma-separated). Invalid entries make the config invalid (`TGMCP_ContactsAllow: entry #2 is not an E.164 phone number … (value not shown)`). Listing them in the file is an error. `config check` shows them only as `+…67 (#hash)`. `limits.newChatsPerDay` (default 3) caps first messages.
 
 ### `delete` (deleting own messages)
 | Key | Values | Default |
@@ -152,6 +159,8 @@ It exits with 0 if the config is valid and 1 if not. It never contacts Telegram.
 | `TGMCP_ConfigFile` | policy file (default `/config/tgmcp.json`) |
 | `TGMCP_DataDir` | data root (default `/data`) |
 | `TGMCP_AuditPath` | audit file (default `{DataDir}/audit.jsonl`) |
+| `TGMCP_ContactsAllow` | E.164 numbers `send_message` may reach by phone (environment only, redacted in reports) |
+| `TGMCP_UseTestDc` | connect to Telegram's test DC (integration tests) |
 | `TGMCP_Enabled` | e.g. `false` as an emergency off switch |
 | `TGMCP_Features__Send` | any `features.*` key |
 | `TGMCP_Defaults__Read` | any `defaults.*` key |
