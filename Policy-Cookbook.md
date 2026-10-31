@@ -87,6 +87,17 @@ Then `tgmcp drafts`, `tgmcp approve <id>` and `tgmcp reject <id>`. See [Sending 
 
 `notify` requires `read`. Combine it with `"write": "draft"` so replies are only proposals. See [Inbound Events](Inbound-Events).
 
+## Reactions and read receipts
+
+```jsonc
+"features": { "read": true, "send": true, "react": true, "markRead": true },
+"chats": [
+  { "id": -1001234567890, "name": "Work group", "read": true, "write": "draft", "features": ["react", "mark_read"] }
+]
+```
+
+With `"write": "draft"`, reactions become drafts that you approve. `mark_read` acts immediately and clears your unread counters, so enable it only where that is fine.
+
 ## Let the assistant propose joins (recommended)
 
 ```jsonc

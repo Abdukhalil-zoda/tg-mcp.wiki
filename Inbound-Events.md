@@ -30,7 +30,7 @@ Delivery is fire-and-forget. If the session wasn't started with the flag, or you
 All of these must hold:
 
 1. `events.enabled` is true.
-2. The message is incoming, or `events.includeOutgoing` is true.
+2. The message is incoming, or `events.includeOutgoing` is true. Your own messages sent through TgMcp are emitted only once Telegram confirms them, with the final id.
 3. The chat is not hit by a deny rule.
 4. Read is allowed: `features.read` and the rule's `read`.
 5. The effective rule has `"notify": true`. Setting `notify` without `read` makes the config invalid.

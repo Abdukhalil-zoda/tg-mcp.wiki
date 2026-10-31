@@ -35,14 +35,14 @@ A feature works only if it is enabled in `features` **and** in the chat's rule (
 `bool`, default `false`. When false, every call is denied.
 
 ### `features` (global switches)
-All `bool`, default `false`: `read`, `search`, `mediaDownload`, `send`, `join`, plus the reserved `summarize`, `translate`, `react`, `markRead`, `editOwn`, `deleteOwn`, `forward`, `pin`. Reserved switches are validated but don't do anything yet.
+All `bool`, default `false`: `read`, `search`, `mediaDownload`, `send`, `join`, `markRead`, `react`, plus the reserved `summarize`, `translate`, `editOwn`, `deleteOwn`, `forward`, `pin`. Reserved switches are validated but don't do anything yet.
 
 ### `defaults`
 | Key | Values | Default |
 |---|---|---|
 | `read` | bool | `false` |
 | `write` | `"off"` / `"draft"` / `"on"` | `"off"` |
-| `features` | list: `search`, `media_download` (+ reserved `summarize`, `translate`, `react`, `mark_read`, `edit_own`, `delete_own`, `forward`, `pin`) | `[]` |
+| `features` | list: `search`, `media_download`, `mark_read`, `react` (+ reserved `summarize`, `translate`, `edit_own`, `delete_own`, `forward`, `pin`) | `[]` |
 | `sinceDays` | integer ≥ 1 or `null` | `null` (no limit) |
 | `notify` | bool. Push new messages as events. Needs `read`. Never applies to bot/channel chats or bot senders. | `false` |
 

@@ -1,6 +1,6 @@
 # Tools Reference
 
-TgMcp exposes 10 MCP tools. Every call goes through the same pipeline:
+TgMcp exposes 12 MCP tools. Every call goes through the same pipeline:
 
 1. audit availability check (fail closed);
 2. global rate limit;
@@ -124,6 +124,27 @@ Sends a plain-text message **as the owner's real account**, or saves a draft.
 ```
 
 See [Sending and Drafts](Sending-and-Drafts).
+
+## mark_read
+Marks a chat as read **as the owner**. Unread counters clear on all your devices, and senders see read receipts.
+
+- **Input:** `chat`, `up_to_message_id` (0 = everything; then mentions and reactions are cleared too).
+- **Needs:** `features.markRead`, plus `read` and `"mark_read"` in the chat rule. Refused for topic-restricted rules, since it would mark other topics read too.
+- **Output:** `{status: "read" | "nothing_to_read", chat, up_to_message_id, mentions_and_reactions_cleared}`.
+- **TDLib:** `viewMessages` (force_read), `readAllChatMentions`, `readAllChatReactions`.
+
+## react
+Puts an emoji reaction on a message **as the owner**, or removes your reactions.
+
+- **Input:** `chat`, `message_id`, `emoji` (one emoji; empty or null removes the owner's reactions).
+- **Needs:** `features.read`, `features.react` and `features.send`; in the chat rule, `read`, `"react"` and a `write` mode:
+  - **`on`:** applies it at once;
+  - **`draft`:** saves a reaction draft for `tgmcp approve <id>`;
+  - **`off`:** denied with a hint.
+
+  `sinceDays`, `topics` and `limits.sendsPerMinute` apply.
+- **Validation:** the emoji must be offered by `getMessageAvailableReactions` and must not need Premium. Paid and custom-emoji reactions aren't supported.
+- **Output:** `{status: "added", emoji}`, `{status: "removed", removed: [...]}` or `{status: "draft", draft_id, ...}`.
 
 ## preview_chat
 Shows what a join target is, **without joining**.

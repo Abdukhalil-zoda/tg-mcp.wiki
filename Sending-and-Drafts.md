@@ -20,6 +20,10 @@ These apply too:
 
 If a send times out, the result says the message was queued but not confirmed. **Check the chat before retrying**, or you may send a duplicate.
 
+## Reaction drafts
+
+In a chat with `"write": "draft"`, `react` saves a draft of kind `reaction` (`REACT 👍 on message 42 in chat …` in `tgmcp drafts`). `approve` re-checks the policy, the message's visibility and the available reactions before applying it.
+
 ## Join drafts
 
 With `"join": { "mode": "draft" }`, `join_chat` saves a draft of kind `join` in the same store. `tgmcp drafts` lists it as `JOIN @name "Title" (channel, N members)`; invite links are shown only as a hash prefix. `approve` re-checks `features.join`, that `join.mode` isn't `off`, and deny rules on the resolved chat, then joins. `reject` deletes the draft.
