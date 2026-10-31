@@ -35,14 +35,14 @@ A feature works only if it is enabled in `features` **and** in the chat's rule (
 `bool`, default `false`. When false, every call is denied.
 
 ### `features` (global switches)
-All `bool`, default `false`: `read`, `search`, `mediaDownload`, `send`, `join`, `markRead`, `react`, plus the reserved `summarize`, `translate`, `editOwn`, `deleteOwn`, `forward`, `pin`. Reserved switches are validated but don't do anything yet.
+All `bool`, default `false`: `read`, `search`, `mediaDownload`, `send`, `join`, `markRead`, `react`, `forward`, `editOwn`, `deleteOwn`, plus the reserved `summarize`, `translate`, `pin`. Reserved switches are validated but don't do anything yet.
 
 ### `defaults`
 | Key | Values | Default |
 |---|---|---|
 | `read` | bool | `false` |
 | `write` | `"off"` / `"draft"` / `"on"` | `"off"` |
-| `features` | list: `search`, `media_download`, `mark_read`, `react` (+ reserved `summarize`, `translate`, `edit_own`, `delete_own`, `forward`, `pin`) | `[]` |
+| `features` | list: `search`, `media_download`, `mark_read`, `react`, `forward`, `edit_own`, `delete_own` (+ reserved `summarize`, `translate`, `pin`) | `[]` |
 | `sinceDays` | integer ≥ 1 or `null` | `null` (no limit) |
 | `notify` | bool. Push new messages as events. Needs `read`. Never applies to bot/channel chats or bot senders. | `false` |
 
@@ -79,6 +79,11 @@ Exactly one of `id`, `username`, `type` (`private` | `group` | `channel` | `bot`
 | `mediaRetentionDays` | integer ≥ 0. Downloaded media older than this is deleted at start and before each download. `0` keeps files forever. | `7` |
 | `sendsPerMinute` | integer ≥ 1, per chat (sent or drafted) | `10` |
 | `joinsPerHour` | integer ≥ 1, `join_chat` calls per hour (joined or drafted) | `5` |
+
+### `delete` (deleting own messages)
+| Key | Values | Default |
+|---|---|---|
+| `mode` | `"draft"` (every `delete_message` waits for `tgmcp approve`) / `"on"` (deleted at once in chats with `"write": "on"`) | `"draft"` |
 
 ### `join` (joining groups/channels)
 | Key | Values | Default |

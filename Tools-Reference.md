@@ -1,6 +1,6 @@
 # Tools Reference
 
-TgMcp exposes 12 MCP tools. Every call goes through the same pipeline:
+TgMcp exposes 15 MCP tools. Every call goes through the same pipeline:
 
 1. audit availability check (fail closed);
 2. global rate limit;
@@ -124,6 +124,30 @@ Sends a plain-text message **as the owner's real account**, or saves a draft.
 ```
 
 See [Sending and Drafts](Sending-and-Drafts).
+
+## forward_message
+Forwards messages **as the owner**.
+
+- **Input:** `from_chat`, `message_ids` (1–20), `to_chat`, `to_topic_id` (0 = none), `send_copy` (default false; copies have no "forwarded from" header).
+- **Needs:** `features.read`, `features.forward` and `features.send`.
+  - **Source:** `read` + `"forward"`. Each message must pass the source's `sinceDays`/`topics` and be forwardable; protected content is refused.
+  - **Destination:** a `write` mode only; it doesn't need to be readable. `"on"` forwards at once, and `"draft"` saves a forward draft.
+  - Destination `topics` require `to_topic_id`. Deny rules win on either side, and `limits.sendsPerMinute` applies to the destination.
+- **Output:** `{status: "forwarded", from_chat, to_chat, message_ids}` (the new ids) or `{status: "draft", draft_id, ...}`.
+
+## edit_message
+Replaces the text of a message **that TgMcp itself sent**.
+
+- **Input:** `chat`, `message_id`, `text` (plain, 1–4096 characters).
+- **Needs:** `features.editOwn` and `features.send`; in the chat rule, `"edit_own"` and a `write` mode (`"on"` edits, `"draft"` saves an edit draft).
+- **Refused:** messages not in the sent-log (`/data/sent-log.json`: chat and message ids of messages sent via `send_message`, approved drafts and forwards), messages outside `topics`, and messages Telegram no longer allows to be edited.
+
+## delete_message
+Deletes messages **that TgMcp itself sent**.
+
+- **Input:** `chat`, `message_ids` (1–20), `for_everyone` (default false = only for you).
+- **Needs:** `features.deleteOwn` and `features.send`; in the chat rule, `"delete_own"` and a `write` mode.
+- **Always a draft** (`tgmcp approve <id>`), unless the chat has `"write": "on"` **and** the policy has `"delete": { "mode": "on" }`. Deleting for everyone requires `for_everyone: true` and Telegram's permission.
 
 ## mark_read
 Marks a chat as read **as the owner**. Unread counters clear on all your devices, and senders see read receipts.

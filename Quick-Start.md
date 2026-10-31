@@ -4,7 +4,7 @@ This gets you from zero to "Claude Code can read one chat" in about ten minutes.
 
 ## 1. Build the image
 
-There are no published images yet (see [Roadmap](Roadmap)), so build locally. Only Docker is required.
+Pull a signed release image (see [Installation → Prebuilt images](Installation#prebuilt-images)), or build locally. Only Docker is required.
 
 ```sh
 git clone https://github.com/Abdukhalil-zoda/tg-mcp.git
@@ -84,7 +84,7 @@ claude mcp add tg -- docker run -i --rm --read-only --cap-drop ALL \
 
 ## 7. Verify
 
-In Claude Code, run `/mcp` and check that `tg` is connected with 12 tools. Then ask, for example:
+In Claude Code, run `/mcp` and check that `tg` is connected with 15 tools. Then ask, for example:
 
 > List my Telegram chats you can see.
 

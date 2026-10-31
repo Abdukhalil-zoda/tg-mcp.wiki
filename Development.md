@@ -69,4 +69,4 @@ The policy in tests uses env-style pairs (`Chats__0__Id`). `PolicyConfigLoaderTe
 
 - Semantic Versioning. The version lives in `Directory.Build.props` (`<Version>`). Changes are collected under `[Unreleased]` in `CHANGELOG.md` (Keep a Changelog format).
 - Work happens on `development`. A release merges `development` into `main`, moves the changelog section under a version heading, and tags `vX.Y.Z`.
-- Images are built from the tag. Prebuilt images aren't published yet (see [Roadmap](Roadmap)).
+- Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`: tests, an amd64 smoke test, then a signed multi-arch image on GHCR with an SBOM and provenance.

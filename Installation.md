@@ -2,6 +2,20 @@
 
 TgMcp ships as a Docker image. Claude Code (or any MCP client) starts it with `docker run -i` and talks MCP over stdin/stdout. Nothing listens on a port.
 
+## Prebuilt images
+
+Release tags `vX.Y.Z` publish `ghcr.io/abdukhalil-zoda/tg-mcp` for linux/amd64 and linux/arm64, signed with cosign (keyless) and carrying an SBOM and a provenance attestation.
+
+```sh
+docker pull ghcr.io/abdukhalil-zoda/tg-mcp:0.1.0
+cosign verify ghcr.io/abdukhalil-zoda/tg-mcp@sha256:<digest> \
+  --certificate-identity-regexp '^https://github.com/Abdukhalil-zoda/tg-mcp/\.github/workflows/release\.yml@refs/tags/v' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+gh attestation verify oci://ghcr.io/abdukhalil-zoda/tg-mcp@sha256:<digest> -R Abdukhalil-zoda/tg-mcp
+```
+
+Register the **digest** (`ghcr.io/abdukhalil-zoda/tg-mcp@sha256:…`), not a moving tag.
+
 ## Building the image
 
 ```sh

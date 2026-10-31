@@ -20,6 +20,18 @@ These apply too:
 
 If a send times out, the result says the message was queued but not confirmed. **Check the chat before retrying**, or you may send a duplicate.
 
+## Forward, edit and delete drafts
+
+- `forward_message` into a chat with `"write": "draft"` saves a `forward` draft (`FORWARD 2 message(s) from chat … to chat …`).
+- `edit_message` with `"write": "draft"` saves an `edit` draft (`EDIT message 42 …` plus the new text).
+- `delete_message` **always** saves a `delete` draft (`DELETE 1 message(s) … (only for you)` or `FOR EVERYONE`), unless the chat has `"write": "on"` and `"delete": { "mode": "on" }`.
+
+`approve` re-checks everything first: the policy, the sent-log for edits and deletes, message visibility, and Telegram's own permissions.
+
+## The sent-log
+
+Every message TgMcp sends is remembered in `/data/sent-log.json`: chat and message ids only, no text, owner-only, at most 10,000 entries. This covers `send_message` with `"write": "on"`, approved message drafts, and forwards. `edit_message` and `delete_message` only accept messages in this log. Messages you send from other apps are never touched.
+
 ## Reaction drafts
 
 In a chat with `"write": "draft"`, `react` saves a draft of kind `reaction` (`REACT 👍 on message 42 in chat …` in `tgmcp drafts`). `approve` re-checks the policy, the message's visibility and the available reactions before applying it.

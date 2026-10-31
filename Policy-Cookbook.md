@@ -98,6 +98,29 @@ Then `tgmcp drafts`, `tgmcp approve <id>` and `tgmcp reject <id>`. See [Sending 
 
 With `"write": "draft"`, reactions become drafts that you approve. `mark_read` acts immediately and clears your unread counters, so enable it only where that is fine.
 
+## Forward from a work chat into Saved Messages
+
+```jsonc
+"features": { "read": true, "send": true, "forward": true },
+"chats": [
+  { "id": -1001234567890, "name": "Work group", "read": true, "features": ["forward"] },
+  { "id": 123456789, "name": "Saved Messages", "write": "on" }
+]
+```
+
+The destination needs no read access. Use `"write": "draft"` there if you want to approve each forward.
+
+## Let the assistant fix or remove its own messages
+
+```jsonc
+"features": { "send": true, "editOwn": true, "deleteOwn": true },
+"chats": [
+  { "id": -1001234567890, "name": "Work group", "read": true, "write": "draft", "features": ["edit_own", "delete_own"] }
+]
+```
+
+Only messages TgMcp itself sent can be touched. Deletions are always drafts, unless you set both `"write": "on"` for the chat and `"delete": { "mode": "on" }`.
+
 ## Let the assistant propose joins (recommended)
 
 ```jsonc

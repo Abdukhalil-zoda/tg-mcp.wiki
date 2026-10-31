@@ -37,7 +37,7 @@ Not on the same data directory. TDLib allows only one process per database. Each
 `summarize` and `translate` are reserved in the config for later versions. They will probably need Premium server-side features.
 
 **Which platforms are supported?**
-Linux x64 (Docker). The TDLib native package used is `tdlib.native.linux-x64`.
+Linux x64 and arm64 (Docker), via `tdlib.native.linux-x64` and `tdlib.native.linux-arm64`.
 
 **How do I turn it off quickly?**
 Set `TGMCP_Enabled=false` in the env file and reconnect, or terminate the TgMcp session in Telegram.
